@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>14ª Olimfroi — A Contagem Começou</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Montserrat, Inter & Orbitron para números digitais precisos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Montserrat:ital,wght@0,700;0,800;0,900;1,800&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Configuração personalizada do Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                        mono: ['Orbitron', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            gold: '#F59E0B',
+                            amber: '#FBBF24',
+                            cyan: '#06B6D4',
+                            dark: '#050811',
+                            card: '#0B1120',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-brand-dark text-white min-h-screen flex flex-col items-center justify-center relative overflow-x-hidden selection:bg-amber-500 selection:text-slate-950">
+
+    <!-- Camadas de Fundo Épico (Luzes ambientais e textura sutil) -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <!-- Grade geométrica sutil de estádio/arena -->
+        <div class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:32px_32px] opacity-25"></div>
+        
+        <!-- Feixes de luz / Glows -->
+        <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[600px] sm:w-[900px] h-[400px] bg-amber-500/15 rounded-full blur-[130px] animate-pulse-slow"></div>
+        <div class="absolute bottom-0 left-1/4 w-[400px] h-[300px] bg-cyan-600/10 rounded-full blur-[120px]"></div>
+        <div class="absolute top-1/2 right-0 w-[350px] h-[350px] bg-indigo-600/10 rounded-full blur-[120px]"></div>
+        
+        <!-- Vinheta escura nas bordas -->
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#050811_90%)]"></div>
+    </div>
+
+    <!-- Container Principal Centralizado -->
+    <main class="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-8 py-8 sm:py-10 flex flex-col items-center text-center">
+
+        <!-- 1. LOGO OFICIAL 14ª OLIMFROI (TEMA: MITOLOGIAS) -->
+        <div class="mb-6 sm:mb-8 relative animate-float w-full flex flex-col items-center justify-center">
+            <!-- Brilho ambiental dourado e ciano atrás da logo -->
+            <div class="absolute inset-0 max-w-xl mx-auto bg-gradient-to-tr from-amber-500/20 via-yellow-400/15 to-cyan-500/15 rounded-full blur-3xl opacity-80 pointer-events-none"></div>
+
+            <!-- Imagem da Logo Oficial (mix-blend-lighten remove o fundo preto sólido integrando ao layout) -->
+            <img src="https://i.ibb.co/sJCxV7qj/LOGO-OLIMFROI-MITOLOGIAS-SEM-FUNDO.png" 
+                 onerror="this.onerror=null; this.src='https://placehold.co/600x450/050811/FBBF24?text=14%C2%AA+OLIMFROI+-+MITOLOGIAS';"
+                 alt="Logo Oficial 14ª Olimfroi - Gincana Cultural 2026 - Tema: Mitologias" 
+                 class="relative max-h-74 sm:max-h-95 md:max-h-120 w-auto max-w-[92vw] sm:max-w-xl md:max-w-2xl object-contain mix-blend-lighten drop-shadow-[0_14px_40px_rgba(245,158,11,0.4)] mx-auto select-none">
+        </div>
+
+        <!-- 2. FRASE PRINCIPAL EM TAMANHO GRANDE E DESTAQUE -->
+        <h1 class="font-display font-black text-4xl sm:text-6xl md:text-7xl tracking-tight leading-[1.08] mb-4 sm:mb-5">
+            <span class="bg-gradient-to-b from-white via-slate-100 to-slate-400 bg-clip-text text-transparent drop-shadow-[0_4px_24px_rgba(255,255,255,0.12)]">
+                A contagem 
+            </span>
+            <span class="bg-gradient-to-r from-amber-300 via-amber-400 to-orange-500 bg-clip-text text-transparent drop-shadow-[0_0_30px_rgba(245,158,11,0.35)]">
+                começou.
+            </span>
+        </h1>
+
+        <!-- 3. SUBTÍTULO EXATO SOLICITADO -->
+        <p class="font-sans text-base sm:text-xl md:text-2xl text-slate-300/95 max-w-2xl leading-relaxed font-normal mb-8 sm:mb-10 px-2">
+            Prepare-se para viver uma jornada épica na <strong class="font-semibold text-amber-300">14ª Olimfroi</strong>. Cada segundo nos aproxima desse encontro!
+        </p>
+
+        <!-- 4. RELÓGIO DIGITAL DE CONTAGEM REGRESSIVA (SOMENTE HORAS, MINUTOS, SEGUNDOS E MILISSEGUNDOS) -->
+        <section id="countdownWrapper" aria-label="Relógio de contagem regressiva" class="w-full max-w-4xl">
+            <div class="relative rounded-3xl p-[1px] bg-gradient-to-b from-amber-400/40 via-slate-700/40 to-slate-800/20 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.85)]">
+                <div class="bg-brand-card/90 backdrop-blur-xl rounded-3xl px-3 py-6 sm:px-8 sm:py-9 border border-white/5">
+                    
+                    <!-- Grid dos 4 blocos: Horas | Minutos | Segundos | Milissegundos -->
+                    <div class="grid grid-cols-4 gap-2 sm:gap-4 md:gap-6 items-center">
+                        
+                        <!-- HORAS (Total acumulado até 25/11/2026 às 19h) -->
+                        <div class="relative flex flex-col items-center justify-center rounded-2xl bg-slate-950/80 border border-slate-800/90 py-4 px-1 sm:py-6 sm:px-3 shadow-inner overflow-hidden group">
+                            <div class="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-amber-400/70 to-transparent"></div>
+                            <span id="hours" 
+                                  style="font-variant-numeric: tabular-nums;"
+                                  class="font-mono font-extrabold text-2xl sm:text-5xl md:text-6xl text-white tracking-wider drop-shadow-[0_0_16px_rgba(255,255,255,0.2)]">
+                                00
+                            </span>
+                            <span class="mt-2 text-[10px] sm:text-xs font-display font-bold uppercase tracking-[0.2em] text-amber-400/90">
+                                Horas
+                            </span>
+                        </div>
+
+                        <!-- MINUTOS -->
+                        <div class="relative flex flex-col items-center justify-center rounded-2xl bg-slate-950/80 border border-slate-800/90 py-4 px-1 sm:py-6 sm:px-3 shadow-inner overflow-hidden">
+                            <div class="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-amber-400/70 to-transparent"></div>
+                            <span id="minutes" 
+                                  style="font-variant-numeric: tabular-nums;"
+                                  class="font-mono font-extrabold text-2xl sm:text-5xl md:text-6xl text-white tracking-wider drop-shadow-[0_0_16px_rgba(255,255,255,0.2)]">
+                                00
+                            </span>
+                            <span class="mt-2 text-[10px] sm:text-xs font-display font-bold uppercase tracking-[0.2em] text-amber-400/90">
+                                Minutos
+                            </span>
+                        </div>
+
+                        <!-- SEGUNDOS -->
+                        <div class="relative flex flex-col items-center justify-center rounded-2xl bg-slate-950/80 border border-slate-800/90 py-4 px-1 sm:py-6 sm:px-3 shadow-inner overflow-hidden">
+                            <div class="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-amber-400/70 to-transparent"></div>
+                            <span id="seconds" 
+                                  style="font-variant-numeric: tabular-nums;"
+                                  class="font-mono font-extrabold text-2xl sm:text-5xl md:text-6xl text-white tracking-wider drop-shadow-[0_0_16px_rgba(255,255,255,0.2)]">
+                                00
+                            </span>
+                            <span class="mt-2 text-[10px] sm:text-xs font-display font-bold uppercase tracking-[0.2em] text-amber-400/90">
+                                Segundos
+                            </span>
+                        </div>
+
+                        <!-- MILISSEGUNDOS -->
+                        <div class="relative flex flex-col items-center justify-center rounded-2xl bg-gradient-to-b from-amber-500/15 to-slate-950/90 border border-amber-500/40 py-4 px-1 sm:py-6 sm:px-3 shadow-[0_0_25px_rgba(245,158,11,0.12)] overflow-hidden">
+                            <div class="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-amber-300 to-transparent"></div>
+                            <span id="milliseconds" 
+                                  style="font-variant-numeric: tabular-nums;"
+                                  class="font-mono font-extrabold text-2xl sm:text-5xl md:text-6xl text-amber-400 tracking-wider drop-shadow-[0_0_18px_rgba(245,158,11,0.5)]">
+                                000
+                            </span>
+                            <span class="mt-2 text-[10px] sm:text-xs font-display font-bold uppercase tracking-[0.15em] text-amber-300">
+                                Milisseg
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <!-- Rodapé discreto informativo da data alvo -->
+                    <div class="mt-6 pt-4 border-t border-slate-800/70 flex items-center justify-center gap-2 text-xs sm:text-sm text-slate-400">
+                        <span class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                        <span>Início oficial: <strong class="text-slate-200 font-semibold">25 de Novembro de 2026 às 19:00</strong></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MENSAGEM COMEMORATIVA (Exibida automaticamente quando o relógio zerar) -->
+        <section id="celebrationBanner" class="hidden w-full max-w-3xl mt-4">
+            <div class="rounded-3xl p-8 sm:p-10 bg-gradient-to-br from-amber-500/20 via-slate-900/95 to-orange-600/20 border-2 border-amber-400 shadow-[0_0_60px_rgba(245,158,11,0.35)] backdrop-blur-xl">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-amber-400/20 border border-amber-400 text-amber-300 mb-4">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                    </svg>
+                </div>
+                <h2 class="font-display font-black text-3xl sm:text-5xl text-amber-300 mb-3 tracking-tight">
+                    A 14ª OLIMFROI COMEÇOU!
+                </h2>
+                <p class="text-slate-200 text-base sm:text-xl">
+                    Chegou a hora de fazer história. Que comecem os jogos!
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Script da Contagem Regressiva de Alta Precisão -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Data e hora exata do evento: 25 de Novembro de 2026 às 19:00:00 (Horário de Brasília GMT-3)
+            const targetDate = new Date('2026-11-25T19:00:00-03:00').getTime();
+
+            // Elementos do Relógio
+            const hoursEl = document.getElementById('hours');
+            const minutesEl = document.getElementById('minutes');
+            const secondsEl = document.getElementById('seconds');
+            const millisecondsEl = document.getElementById('milliseconds');
+            const countdownWrapper = document.getElementById('countdownWrapper');
+            const celebrationBanner = document.getElementById('celebrationBanner');
+
+            // Função para formatar números com zeros à esquerda
+            const pad = (num, size) => String(num).padStart(size, '0');
+
+            // Loop de atualização contínua em 60fps via requestAnimationFrame
+            function updateCountdown() {
+                const now = Date.now();
+                const distance = targetDate - now;
+
+                // Se a contagem chegou a zero ou já passou
+                if (distance <= 0) {
+                    hoursEl.textContent = '00';
+                    minutesEl.textContent = '00';
+                    secondsEl.textContent = '00';
+                    millisecondsEl.textContent = '000';
+                    
+                    countdownWrapper.classList.add('hidden');
+                    celebrationBanner.classList.remove('hidden');
+                    return;
+                }
+
+                // Cálculo exclusivo em HORAS totais acumuladas, MINUTOS, SEGUNDOS e MILISSEGUNDOS
+                const totalHours = Math.floor(distance / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                const milliseconds = Math.floor(distance % 1000);
+
+                // Atualiza o DOM mantendo no mínimo 2 dígitos para horas/min/seg e 3 para milissegundos
+                hoursEl.textContent = pad(totalHours, 2);
+                minutesEl.textContent = pad(minutes, 2);
+                secondsEl.textContent = pad(seconds, 2);
+                millisecondsEl.textContent = pad(milliseconds, 3);
+
+                requestAnimationFrame(updateCountdown);
+            }
+
+            // Inicia a contagem imediatamente
+            requestAnimationFrame(updateCountdown);
+        });
+    </script>
+</body>
+</html>
