@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>14ª Olimfroi — A Contagem Começou</title>
+    <title>14ª Olimfroi — Computando Pontuações</title>
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Google Fonts: Montserrat, Inter & Orbitron para números digitais precisos -->
+    <!-- Google Fonts: Montserrat, Inter & Orbitron para o visor digital -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Montserrat:ital,wght@0,700;0,800;0,900;1,800&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -33,13 +33,18 @@
                         }
                     },
                     animation: {
-                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'pulse-slow': 'pulse 5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
                         'float': 'float 6s ease-in-out infinite',
+                        'scan': 'scan 2.2s linear infinite',
                     },
                     keyframes: {
                         float: {
                             '0%, 100%': { transform: 'translateY(0px)' },
                             '50%': { transform: 'translateY(-6px)' },
+                        },
+                        scan: {
+                            '0%': { transform: 'translateX(-100%)' },
+                            '100%': { transform: 'translateX(200%)' },
                         }
                     }
                 }
@@ -49,191 +54,323 @@
 </head>
 <body class="bg-brand-dark text-white min-h-screen flex flex-col items-center justify-center relative overflow-x-hidden selection:bg-amber-500 selection:text-slate-950">
 
-    <!-- Camadas de Fundo Épico (Luzes ambientais e textura sutil) -->
-    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <!-- Grade geométrica sutil de estádio/arena -->
+    <!-- Camadas de Fundo Épico -->
+    <div id="ambientBg" class="fixed inset-0 pointer-events-none overflow-hidden z-0 transition-all duration-1000">
+        <!-- Grade geométrica -->
         <div class="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:32px_32px] opacity-25"></div>
         
-        <!-- Feixes de luz / Glows -->
-        <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[600px] sm:w-[900px] h-[400px] bg-amber-500/15 rounded-full blur-[130px] animate-pulse-slow"></div>
-        <div class="absolute bottom-0 left-1/4 w-[400px] h-[300px] bg-cyan-600/10 rounded-full blur-[120px]"></div>
+        <!-- Luzes ambientais -->
+        <div id="glowPrimary" class="absolute -top-32 left-1/2 -translate-x-1/2 w-[600px] sm:w-[900px] h-[400px] bg-amber-500/15 rounded-full blur-[130px] animate-pulse-slow transition-colors duration-1000"></div>
+        <div id="glowSecondary" class="absolute bottom-0 left-1/4 w-[450px] h-[320px] bg-cyan-600/15 rounded-full blur-[120px] transition-colors duration-1000"></div>
         <div class="absolute top-1/2 right-0 w-[350px] h-[350px] bg-indigo-600/10 rounded-full blur-[120px]"></div>
         
-        <!-- Vinheta escura nas bordas -->
+        <!-- Vinheta escura -->
         <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#050811_90%)]"></div>
     </div>
 
     <!-- Container Principal Centralizado -->
-    <main class="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-8 py-8 sm:py-10 flex flex-col items-center text-center">
+    <main class="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-8 py-8 flex flex-col items-center text-center">
 
         <!-- 1. LOGO OFICIAL 14ª OLIMFROI (TEMA: MITOLOGIAS) -->
         <div class="mb-6 sm:mb-8 relative animate-float w-full flex flex-col items-center justify-center">
-            <!-- Brilho ambiental dourado e ciano atrás da logo -->
-            <div class="absolute inset-0 max-w-xl mx-auto bg-gradient-to-tr from-amber-500/20 via-yellow-400/15 to-cyan-500/15 rounded-full blur-3xl opacity-80 pointer-events-none"></div>
+            <div class="absolute inset-0 max-w-lg mx-auto bg-gradient-to-tr from-amber-500/20 via-yellow-400/15 to-cyan-500/15 rounded-full blur-3xl opacity-80 pointer-events-none"></div>
 
-            <!-- Imagem da Logo Oficial (mix-blend-lighten remove o fundo preto sólido integrando ao layout) -->
             <img src="https://i.ibb.co/sJCxV7qj/LOGO-OLIMFROI-MITOLOGIAS-SEM-FUNDO.png" 
                  onerror="this.onerror=null; this.src='https://placehold.co/600x450/050811/FBBF24?text=14%C2%AA+OLIMFROI+-+MITOLOGIAS';"
                  alt="Logo Oficial 14ª Olimfroi - Gincana Cultural 2026 - Tema: Mitologias" 
-                 class="relative max-h-74 sm:max-h-95 md:max-h-120 w-auto max-w-[92vw] sm:max-w-xl md:max-w-2xl object-contain mix-blend-lighten drop-shadow-[0_14px_40px_rgba(245,158,11,0.4)] mx-auto select-none">
+                 class="relative max-h-56 sm:max-h-72 md:max-h-80 w-auto max-w-[88vw] sm:max-w-lg object-contain mix-blend-lighten drop-shadow-[0_14px_40px_rgba(245,158,11,0.4)] mx-auto select-none">
         </div>
 
-        <!-- 2. FRASE PRINCIPAL EM TAMANHO GRANDE E DESTAQUE -->
-        <h1 class="font-display font-black text-4xl sm:text-6xl md:text-7xl tracking-tight leading-[1.08] mb-4 sm:mb-5">
-            <span class="bg-gradient-to-b from-white via-slate-100 to-slate-400 bg-clip-text text-transparent drop-shadow-[0_4px_24px_rgba(255,255,255,0.12)]">
-                A contagem 
-            </span>
-            <span class="bg-gradient-to-r from-amber-300 via-amber-400 to-orange-500 bg-clip-text text-transparent drop-shadow-[0_0_30px_rgba(245,158,11,0.35)]">
-                começou.
-            </span>
-        </h1>
+        <!-- ÁREA DINÂMICA DAS ETAPAS -->
+        <div class="w-full max-w-4xl min-h-[280px] sm:min-h-[320px] flex flex-col items-center justify-center">
 
-        <!-- 3. SUBTÍTULO EXATO SOLICITADO -->
-        <p class="font-sans text-base sm:text-xl md:text-2xl text-slate-300/95 max-w-2xl leading-relaxed font-normal mb-8 sm:mb-10 px-2">
-            Prepare-se para viver uma jornada épica na <strong class="font-semibold text-amber-300">14ª Olimfroi</strong>. Cada segundo nos aproxima desse encontro!
-        </p>
+            <!-- ===================================================================== -->
+            <!-- ETAPA 1: COMPUTANDO PONTUAÇÕES... + CRONÔMETRO DIGITAL DE PONTOS      -->
+            <!-- ===================================================================== -->
+            <section id="stage1" class="w-full transition-all duration-700 ease-out opacity-100 scale-100">
+                <!-- Título Etapa 1 -->
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-xs sm:text-sm font-display font-bold uppercase tracking-[0.22em] mb-4">
+                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                    <span>Sistema de Apuração Oficial</span>
+                </div>
 
-        <!-- 4. RELÓGIO DIGITAL DE CONTAGEM REGRESSIVA (SOMENTE HORAS, MINUTOS, SEGUNDOS E MILISSEGUNDOS) -->
-        <section id="countdownWrapper" aria-label="Relógio de contagem regressiva" class="w-full max-w-4xl">
-            <div class="relative rounded-3xl p-[1px] bg-gradient-to-b from-amber-400/40 via-slate-700/40 to-slate-800/20 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.85)]">
-                <div class="bg-brand-card/90 backdrop-blur-xl rounded-3xl px-3 py-6 sm:px-8 sm:py-9 border border-white/5">
-                    
-                    <!-- Grid dos 4 blocos: Horas | Minutos | Segundos | Milissegundos -->
-                    <div class="grid grid-cols-4 gap-2 sm:gap-4 md:gap-6 items-center">
+                <h1 class="font-display font-black text-3xl sm:text-5xl md:text-6xl tracking-tight leading-tight mb-6 sm:mb-8">
+                    <span class="bg-gradient-to-r from-white via-amber-200 to-amber-400 bg-clip-text text-transparent drop-shadow-[0_0_28px_rgba(245,158,11,0.3)]">
+                        COMPUTANDO PONTUAÇÕES...
+                    </span>
+                </h1>
+
+                <!-- Visor Estilo Cronômetro de Milissegundos para Pontuações -->
+                <div class="relative rounded-3xl p-[1px] bg-gradient-to-b from-amber-400/50 via-cyan-500/30 to-slate-800/30 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.9)] max-w-3xl mx-auto">
+                    <div class="bg-brand-card/95 backdrop-blur-xl rounded-3xl px-4 py-6 sm:px-8 sm:py-8 border border-white/5 relative overflow-hidden">
                         
-                        <!-- HORAS (Total acumulado até 25/11/2026 às 19h) -->
-                        <div class="relative flex flex-col items-center justify-center rounded-2xl bg-slate-950/80 border border-slate-800/90 py-4 px-1 sm:py-6 sm:px-3 shadow-inner overflow-hidden group">
-                            <div class="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-amber-400/70 to-transparent"></div>
-                            <span id="hours" 
-                                  style="font-variant-numeric: tabular-nums;"
-                                  class="font-mono font-extrabold text-2xl sm:text-5xl md:text-6xl text-white tracking-wider drop-shadow-[0_0_16px_rgba(255,255,255,0.2)]">
-                                00
-                            </span>
-                            <span class="mt-2 text-[10px] sm:text-xs font-display font-bold uppercase tracking-[0.2em] text-amber-400/90">
-                                Horas
-                            </span>
+                        <!-- Feixe de varredura luminoso -->
+                        <div class="absolute inset-0 w-1/2 bg-gradient-to-r from-transparent via-amber-400/10 to-transparent skew-x-12 animate-scan pointer-events-none"></div>
+
+                        <!-- Blocos Numéricos Estilo Cronômetro -->
+                        <div class="grid grid-cols-3 gap-2 sm:gap-5 items-center relative z-10">
+                            
+                            <!-- Bloco 1: Provas -->
+                            <div class="flex flex-col items-center justify-center rounded-2xl bg-slate-950/85 border border-slate-800 py-4 px-2 sm:py-6 sm:px-4 shadow-inner">
+                                <span id="scoreBlockMain" 
+                                      style="font-variant-numeric: tabular-nums;"
+                                      class="font-mono font-black text-2xl sm:text-5xl md:text-6xl text-white tracking-wider">
+                                    000
+                                </span>
+                                <span class="mt-2 text-[10px] sm:text-xs font-display font-bold uppercase tracking-[0.2em] text-slate-400">
+                                    Provas
+                                </span>
+                            </div>
+
+                            <!-- Bloco 2: Infrações -->
+                            <div class="flex flex-col items-center justify-center rounded-2xl bg-slate-950/85 border border-slate-800 py-4 px-2 sm:py-6 sm:px-4 shadow-inner">
+                                <span id="scoreBlockBonus" 
+                                      style="font-variant-numeric: tabular-nums;"
+                                      class="font-mono font-black text-2xl sm:text-5xl md:text-6xl text-cyan-300 tracking-wider drop-shadow-[0_0_15px_rgba(6,182,212,0.35)]">
+                                    00
+                                </span>
+                                <span class="mt-2 text-[10px] sm:text-xs font-display font-bold uppercase tracking-[0.2em] text-cyan-400/80">
+                                    Infrações
+                                </span>
+                            </div>
+
+                            <!-- Bloco 3: Frações / Milésimos de Ponto (Alta velocidade) -->
+                            <div class="flex flex-col items-center justify-center rounded-2xl bg-gradient-to-b from-amber-500/20 to-slate-950/95 border border-amber-400/50 py-4 px-2 sm:py-6 sm:px-4 shadow-[0_0_25px_rgba(245,158,11,0.18)]">
+                                <span id="scoreBlockMilli" 
+                                      style="font-variant-numeric: tabular-nums;"
+                                      class="font-mono font-black text-2xl sm:text-5xl md:text-6xl text-amber-400 tracking-wider drop-shadow-[0_0_20px_rgba(245,158,11,0.55)]">
+                                    000
+                                </span>
+                                <span class="mt-2 text-[10px] sm:text-xs font-display font-bold uppercase tracking-[0.18em] text-amber-300">
+                                    Frações
+                                </span>
+                            </div>
+
                         </div>
 
-                        <!-- MINUTOS -->
-                        <div class="relative flex flex-col items-center justify-center rounded-2xl bg-slate-950/80 border border-slate-800/90 py-4 px-1 sm:py-6 sm:px-3 shadow-inner overflow-hidden">
-                            <div class="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-amber-400/70 to-transparent"></div>
-                            <span id="minutes" 
-                                  style="font-variant-numeric: tabular-nums;"
-                                  class="font-mono font-extrabold text-2xl sm:text-5xl md:text-6xl text-white tracking-wider drop-shadow-[0_0_16px_rgba(255,255,255,0.2)]">
-                                00
-                            </span>
-                            <span class="mt-2 text-[10px] sm:text-xs font-display font-bold uppercase tracking-[0.2em] text-amber-400/90">
-                                Minutos
-                            </span>
+                        <!-- Barra de progresso da Etapa 1 -->
+                        <div class="mt-6 w-full bg-slate-900/90 h-2 rounded-full overflow-hidden border border-slate-800">
+                            <div id="progressBar1" class="h-full bg-gradient-to-r from-amber-500 via-yellow-300 to-cyan-400 w-0 transition-all duration-150 rounded-full"></div>
                         </div>
-
-                        <!-- SEGUNDOS -->
-                        <div class="relative flex flex-col items-center justify-center rounded-2xl bg-slate-950/80 border border-slate-800/90 py-4 px-1 sm:py-6 sm:px-3 shadow-inner overflow-hidden">
-                            <div class="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-amber-400/70 to-transparent"></div>
-                            <span id="seconds" 
-                                  style="font-variant-numeric: tabular-nums;"
-                                  class="font-mono font-extrabold text-2xl sm:text-5xl md:text-6xl text-white tracking-wider drop-shadow-[0_0_16px_rgba(255,255,255,0.2)]">
-                                00
-                            </span>
-                            <span class="mt-2 text-[10px] sm:text-xs font-display font-bold uppercase tracking-[0.2em] text-amber-400/90">
-                                Segundos
-                            </span>
-                        </div>
-
-                        <!-- MILISSEGUNDOS -->
-                        <div class="relative flex flex-col items-center justify-center rounded-2xl bg-gradient-to-b from-amber-500/15 to-slate-950/90 border border-amber-500/40 py-4 px-1 sm:py-6 sm:px-3 shadow-[0_0_25px_rgba(245,158,11,0.12)] overflow-hidden">
-                            <div class="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-amber-300 to-transparent"></div>
-                            <span id="milliseconds" 
-                                  style="font-variant-numeric: tabular-nums;"
-                                  class="font-mono font-extrabold text-2xl sm:text-5xl md:text-6xl text-amber-400 tracking-wider drop-shadow-[0_0_18px_rgba(245,158,11,0.5)]">
-                                000
-                            </span>
-                            <span class="mt-2 text-[10px] sm:text-xs font-display font-bold uppercase tracking-[0.15em] text-amber-300">
-                                Milisseg
-                            </span>
-                        </div>
-
-                    </div>
-
-                    <!-- Rodapé discreto informativo da data alvo -->
-                    <div class="mt-6 pt-4 border-t border-slate-800/70 flex items-center justify-center gap-2 text-xs sm:text-sm text-slate-400">
-                        <span class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
-                        <span>Início oficial: <strong class="text-slate-200 font-semibold">25 de Novembro de 2026 às 19:00</strong></span>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- MENSAGEM COMEMORATIVA (Exibida automaticamente quando o relógio zerar) -->
-        <section id="celebrationBanner" class="hidden w-full max-w-3xl mt-4">
-            <div class="rounded-3xl p-8 sm:p-10 bg-gradient-to-br from-amber-500/20 via-slate-900/95 to-orange-600/20 border-2 border-amber-400 shadow-[0_0_60px_rgba(245,158,11,0.35)] backdrop-blur-xl">
-                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-amber-400/20 border border-amber-400 text-amber-300 mb-4">
-                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
-                    </svg>
+            <!-- ===================================================================== -->
+            <!-- ETAPA 2: TELA MUDA -> CONTANDO PONTUAÇÕES...                          -->
+            <!-- ===================================================================== -->
+            <section id="stage2" class="hidden w-full transition-all duration-700 ease-out opacity-0 scale-95">
+                <div class="relative rounded-3xl p-[1px] bg-gradient-to-r from-cyan-400/50 via-amber-400/50 to-cyan-400/50 shadow-[0_25px_70px_-15px_rgba(6,182,212,0.25)] max-w-3xl mx-auto">
+                    <div class="bg-brand-card/95 backdrop-blur-xl rounded-3xl px-6 py-10 sm:px-12 sm:py-14 border border-white/10 flex flex-col items-center">
+                        
+                        <!-- Ícone animado de processamento/balança -->
+                        <div class="relative w-20 h-20 mb-6 flex items-center justify-center">
+                            <div class="absolute inset-0 rounded-full border-4 border-cyan-500/20"></div>
+                            <div class="absolute inset-0 rounded-full border-4 border-t-amber-400 border-r-cyan-400 border-b-transparent border-l-transparent animate-spin"></div>
+                            <span id="stage2Percent" class="font-mono font-bold text-lg text-amber-300">0%</span>
+                        </div>
+
+                        <h2 class="font-display font-black text-3xl sm:text-5xl md:text-6xl tracking-tight mb-4 bg-gradient-to-r from-cyan-200 via-white to-amber-300 bg-clip-text text-transparent">
+                            Contando Pontuações...
+                        </h2>
+
+                        <p id="stage2Subtext" class="font-sans text-base sm:text-xl text-slate-300 max-w-xl">
+                            Validando notas das provas, critérios mitológicos e somatório final das equipes...
+                        </p>
+
+                        <!-- Indicador visual de etapas internas -->
+                        <div class="mt-8 flex items-center gap-3">
+                            <span class="w-3 h-3 rounded-full bg-cyan-400 animate-bounce [animation-delay:-0.3s]"></span>
+                            <span class="w-3 h-3 rounded-full bg-amber-400 animate-bounce [animation-delay:-0.15s]"></span>
+                            <span class="w-3 h-3 rounded-full bg-cyan-400 animate-bounce"></span>
+                        </div>
+                    </div>
                 </div>
-                <h2 class="font-display font-black text-3xl sm:text-5xl text-amber-300 mb-3 tracking-tight">
-                    A 14ª OLIMFROI COMEÇOU!
-                </h2>
-                <p class="text-slate-200 text-base sm:text-xl">
-                    Chegou a hora de fazer história. Que comecem os jogos!
-                </p>
-            </div>
-        </section>
+            </section>
+
+            <!-- ===================================================================== -->
+            <!-- ETAPA 3: TELA FINAL -> AGUARDE, EM BREVE INFORMAREMOS O RESULTADO...  -->
+            <!-- ===================================================================== -->
+            <section id="stage3" class="hidden w-full transition-all duration-1000 ease-out opacity-0 scale-95">
+                <div class="relative rounded-3xl p-[1.5px] bg-gradient-to-b from-amber-300 via-amber-500/60 to-amber-700/20 shadow-[0_0_80px_rgba(245,158,11,0.28)] max-w-3xl mx-auto">
+                    <div class="bg-gradient-to-b from-slate-900/95 to-brand-card/95 backdrop-blur-xl rounded-3xl px-6 py-10 sm:px-12 sm:py-14 border border-amber-400/20 flex flex-col items-center">
+                        
+                        <!-- Selo de apuração em andamento / suspense -->
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-display font-bold uppercase tracking-[0.2em] mb-6">
+                            <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <span>Apuração em andamento...</span>
+                        </div>
+
+                        <h2 class="font-display font-black text-3xl sm:text-5xl md:text-6xl tracking-tight leading-[1.12] mb-5">
+                            <span class="bg-gradient-to-b from-white via-amber-100 to-amber-400 bg-clip-text text-transparent drop-shadow-[0_4px_24px_rgba(245,158,11,0.3)]">
+                                Aguarde, em breve informaremos o resultado...
+                            </span>
+                        </h2>
+
+                        <p class="font-sans text-base sm:text-xl text-slate-300/90 max-w-xl leading-relaxed">
+                            Todos os pontos da <strong class="text-amber-300 font-semibold">14ª Olimfroi</strong> estão sendo registrados. Preparem-se para o anúncio oficial em alguns dias!
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
 
     </main>
 
-    <!-- Script da Contagem Regressiva de Alta Precisão -->
+    <!-- Lógica de Animação e Transição das 3 Etapas -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // Data e hora exata do evento: 25 de Novembro de 2026 às 19:00:00 (Horário de Brasília GMT-3)
-            const targetDate = new Date('2026-11-25T19:00:00-03:00').getTime();
+            // Elementos das Etapas
+            const stage1 = document.getElementById('stage1');
+            const stage2 = document.getElementById('stage2');
+            const stage3 = document.getElementById('stage3');
 
-            // Elementos do Relógio
-            const hoursEl = document.getElementById('hours');
-            const minutesEl = document.getElementById('minutes');
-            const secondsEl = document.getElementById('seconds');
-            const millisecondsEl = document.getElementById('milliseconds');
-            const countdownWrapper = document.getElementById('countdownWrapper');
-            const celebrationBanner = document.getElementById('celebrationBanner');
+            // Elementos numéricos da Etapa 1 (Cronômetro de Pontuações)
+            const scoreBlockMain = document.getElementById('scoreBlockMain');
+            const scoreBlockBonus = document.getElementById('scoreBlockBonus');
+            const scoreBlockMilli = document.getElementById('scoreBlockMilli');
+            const progressBar1 = document.getElementById('progressBar1');
 
-            // Função para formatar números com zeros à esquerda
+            // Elementos da Etapa 2
+            const stage2Percent = document.getElementById('stage2Percent');
+            const stage2Subtext = document.getElementById('stage2Subtext');
+
+            // Glows de fundo para mudar o clima visual entre as telas
+            const glowPrimary = document.getElementById('glowPrimary');
+            const glowSecondary = document.getElementById('glowSecondary');
+
+            // Durações de cada etapa (em milissegundos) — ampliadas para maior suspense
+            const STAGE_1_DURATION = 12000; // 12s computando pontuações no cronômetro
+            const STAGE_2_DURATION = 10000; // 10s na tela "Contando Pontuações..."
+
+            let animationFrameId = null;
+
+            // Formatação com zeros à esquerda
             const pad = (num, size) => String(num).padStart(size, '0');
 
-            // Loop de atualização contínua em 60fps via requestAnimationFrame
-            function updateCountdown() {
-                const now = Date.now();
-                const distance = targetDate - now;
+            // Função principal que executa toda a sequência
+            function startSequence() {
+                if (animationFrameId) cancelAnimationFrame(animationFrameId);
 
-                // Se a contagem chegou a zero ou já passou
-                if (distance <= 0) {
-                    hoursEl.textContent = '00';
-                    minutesEl.textContent = '00';
-                    secondsEl.textContent = '00';
-                    millisecondsEl.textContent = '000';
-                    
-                    countdownWrapper.classList.add('hidden');
-                    celebrationBanner.classList.remove('hidden');
-                    return;
+                // Reset visual inicial
+                stage1.classList.remove('hidden', 'opacity-0', 'scale-95');
+                stage1.classList.add('opacity-100', 'scale-100');
+
+                stage2.classList.add('hidden', 'opacity-0', 'scale-95');
+                stage2.classList.remove('opacity-100', 'scale-100');
+
+                stage3.classList.add('hidden', 'opacity-0', 'scale-95');
+                stage3.classList.remove('opacity-100', 'scale-100');
+
+                glowPrimary.className = 'absolute -top-32 left-1/2 -translate-x-1/2 w-[600px] sm:w-[900px] h-[400px] bg-amber-500/15 rounded-full blur-[130px] animate-pulse-slow transition-colors duration-1000';
+                glowSecondary.className = 'absolute bottom-0 left-1/4 w-[450px] h-[320px] bg-cyan-600/15 rounded-full blur-[120px] transition-colors duration-1000';
+
+                const startTime = performance.now();
+
+                function runStage1(now) {
+                    const elapsed = now - startTime;
+                    const progress = Math.min(elapsed / STAGE_1_DURATION, 1);
+
+                    // Atualiza barra de progresso
+                    progressBar1.style.width = `${progress * 100}%`;
+
+                    // Simula o cronômetro de pontuações girando rapidamente
+                    // Pontos base sobem progressivamente com variação
+                    const baseValue = Math.floor(progress * 980 + (Math.sin(elapsed * 0.05) * 18 + 18));
+                    // Bônus gira entre 00 e 99
+                    const bonusValue = Math.floor((elapsed * 0.17) % 100);
+                    // Frações (estilo milissegundos) gira freneticamente de 000 a 999
+                    const milliValue = Math.floor((elapsed * 1.37) % 1000);
+
+                    scoreBlockMain.textContent = pad(Math.min(baseValue, 999), 3);
+                    scoreBlockBonus.textContent = pad(bonusValue, 2);
+                    scoreBlockMilli.textContent = pad(milliValue, 3);
+
+                    if (progress < 1) {
+                        animationFrameId = requestAnimationFrame(runStage1);
+                    } else {
+                        // Trava valores finais e aguarda um breve instante antes de mudar de tela
+                        scoreBlockMain.textContent = '999';
+                        scoreBlockBonus.textContent = '99';
+                        scoreBlockMilli.textContent = '999';
+                        setTimeout(transitionToStage2, 1200);
+                    }
                 }
 
-                // Cálculo exclusivo em HORAS totais acumuladas, MINUTOS, SEGUNDOS e MILISSEGUNDOS
-                const totalHours = Math.floor(distance / (1000 * 60 * 60));
-                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-                const milliseconds = Math.floor(distance % 1000);
-
-                // Atualiza o DOM mantendo no mínimo 2 dígitos para horas/min/seg e 3 para milissegundos
-                hoursEl.textContent = pad(totalHours, 2);
-                minutesEl.textContent = pad(minutes, 2);
-                secondsEl.textContent = pad(seconds, 2);
-                millisecondsEl.textContent = pad(milliseconds, 3);
-
-                requestAnimationFrame(updateCountdown);
+                animationFrameId = requestAnimationFrame(runStage1);
             }
 
-            // Inicia a contagem imediatamente
-            requestAnimationFrame(updateCountdown);
+            // Transição suave da Etapa 1 para a Etapa 2 ("Contando Pontuações...")
+            function transitionToStage2() {
+                stage1.classList.remove('opacity-100', 'scale-100');
+                stage1.classList.add('opacity-0', 'scale-95');
+
+                // Muda o brilho de fundo para um tom ciano/dourado intenso
+                glowPrimary.className = 'absolute -top-32 left-1/2 -translate-x-1/2 w-[600px] sm:w-[900px] h-[400px] bg-cyan-500/20 rounded-full blur-[130px] animate-pulse-slow transition-colors duration-1000';
+
+                setTimeout(() => {
+                    stage1.classList.add('hidden');
+                    stage2.classList.remove('hidden');
+
+                    // Força reflow para ativar transição CSS
+                    void stage2.offsetWidth;
+
+                    stage2.classList.remove('opacity-0', 'scale-95');
+                    stage2.classList.add('opacity-100', 'scale-100');
+
+                    const stage2Start = performance.now();
+
+                    function runStage2(now) {
+                        const elapsed = now - stage2Start;
+                        const progress = Math.min(elapsed / STAGE_2_DURATION, 1);
+                        const pct = Math.floor(progress * 100);
+
+                        stage2Percent.textContent = `${pct}%`;
+
+                        if (pct < 40) {
+                            stage2Subtext.textContent = 'Verificando pontuações de todas as provas e desafios...';
+                        } else if (pct < 80) {
+                            stage2Subtext.textContent = 'Revendo pontuações e consolidando o ranking geral...';
+                        } else {
+                            stage2Subtext.textContent = 'Finalizando auditoria oficial da 14ª Olimfroi...';
+                        }
+
+                        if (progress < 1) {
+                            animationFrameId = requestAnimationFrame(runStage2);
+                        } else {
+                            setTimeout(transitionToStage3, 1200);
+                        }
+                    }
+
+                    animationFrameId = requestAnimationFrame(runStage2);
+                }, 900);
+            }
+
+            // Transição suave da Etapa 2 para a Etapa 3 ("Aguarde, em breve informaremos o resultado...")
+            function transitionToStage3() {
+                stage2.classList.remove('opacity-100', 'scale-100');
+                stage2.classList.add('opacity-0', 'scale-95');
+
+                // Muda o brilho de fundo para dourado épico de encerramento
+                glowPrimary.className = 'absolute -top-32 left-1/2 -translate-x-1/2 w-[650px] sm:w-[950px] h-[420px] bg-amber-400/25 rounded-full blur-[130px] animate-pulse-slow transition-colors duration-1000';
+                glowSecondary.className = 'absolute bottom-0 left-1/3 w-[500px] h-[350px] bg-amber-600/15 rounded-full blur-[120px] transition-colors duration-1000';
+
+                setTimeout(() => {
+                    stage2.classList.add('hidden');
+                    stage3.classList.remove('hidden');
+
+                    void stage3.offsetWidth;
+
+                    stage3.classList.remove('opacity-0', 'scale-95');
+                    stage3.classList.add('opacity-100', 'scale-100');
+                }, 900);
+            }
+
+            // Inicia automaticamente ao carregar a página
+            startSequence();
         });
     </script>
 </body>
