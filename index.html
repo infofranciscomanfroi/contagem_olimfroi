@@ -245,8 +245,24 @@
             // Durações de cada etapa (em milissegundos) — ampliadas para maior suspense
             const STAGE_1_DURATION = 12000; // 12s computando pontuações no cronômetro
             const STAGE_2_DURATION = 10000; // 10s na tela "Contando Pontuações..."
+            const STAGE_3_DURATION = 10000; // 10s exibindo a mensagem final antes de reiniciar o loop
 
             let animationFrameId = null;
+
+            // Tenta manter a tela da TV Android sempre ativa (Wake Lock API)
+            async function keepScreenAwake() {
+                try {
+                    if ('wakeLock' in navigator) {
+                        await navigator.wakeLock.request('screen');
+                    }
+                } catch (err) {
+                    // Ignora silenciosamente caso o navegador da TV não suporte Wake Lock
+                }
+            }
+            keepScreenAwake();
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible') keepScreenAwake();
+            });
 
             // Formatação com zeros à esquerda
             const pad = (num, size) => String(num).padStart(size, '0');
@@ -366,6 +382,16 @@
 
                     stage3.classList.remove('opacity-0', 'scale-95');
                     stage3.classList.add('opacity-100', 'scale-100');
+
+                    // Aguarda o tempo da tela final e reinicia o ciclo automaticamente (loop infinito)
+                    setTimeout(() => {
+                        stage3.classList.remove('opacity-100', 'scale-100');
+                        stage3.classList.add('opacity-0', 'scale-95');
+
+                        setTimeout(() => {
+                            startSequence();
+                        }, 900);
+                    }, STAGE_3_DURATION);
                 }, 900);
             }
 
